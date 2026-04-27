@@ -1,0 +1,22 @@
+import { Button } from "@/components/ui/button"
+import { Separator } from "@/components/ui/separator"
+import { SidebarTrigger } from "@/components/ui/sidebar"
+
+// type SiteHeaderProps = {
+//   header: string
+// }
+
+export function SiteHeader({ header }: { header: String }) {
+  return (
+    <header className="flex h-(--header-height) shrink-0 items-center backdrop-blur-sm gap-2 border-b transition-[width,height] ease-linear  z-50 group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height)">
+      <div className="flex w-full items-center gap-1 px-4 lg:gap-2 lg:px-6">
+        <SidebarTrigger className="-ml-1 glass" />
+        <Separator
+          orientation="vertical"
+          className="mx-2 data-[orientation=vertical]:h-4"
+        />
+        <h1 className="text-base font-medium">{header}</h1>
+      </div>
+    </header>
+  )
+}
