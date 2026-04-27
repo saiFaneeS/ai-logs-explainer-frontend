@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react"
+import { useState, useCallback, useEffect } from "react"
 
 export function useRequest<T>() {
   const [data, setData] = useState<T | null>(null)
@@ -30,4 +30,20 @@ export function useRequest<T>() {
   }, [])
 
   return { data, loading, error, request }
+}
+
+export function useFetch<T>(url: string | null) {
+  const { data, loading, error, request } = useRequest<T>()
+
+  const refetch = useCallback(async () => {
+    if (!url) return undefined
+    return request(url)
+  }, [url, request])
+
+  useEffect(() => {
+    if (!url) return
+    void request(url)
+  }, [url, request])
+
+  return { data, loading, error, refetch }
 }
